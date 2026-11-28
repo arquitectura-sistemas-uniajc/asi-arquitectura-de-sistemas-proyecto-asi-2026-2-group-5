@@ -1,18 +1,50 @@
-SaludCita Agendamiento de citas médicas
+# SaludCita — Agendamiento de citas médicas
 
-El problema. Una red de consultorios necesita agendar citas evitando que dos
+## El caso
+
+**El problema.** Una red de consultorios necesita agendar citas evitando que dos
 pacientes reserven el mismo horario con el mismo médico. Hoy lo hacen por
 teléfono y hay duplicados constantes.
 
-Usuarios. Pacientes, médicos, personal administrativo.
-Funcionalidad mínima. Consultar disponibilidad. Reservar una cita. Cancelar. Ver historial de citas. Enviar recordatorio.
-Sistemas externos probables. Servicio de mensajería o correo para recordatorios.
+**Usuarios.** Pacientes, médicos, personal administrativo.
 
-El reto arquitectónico. La condición de carrera en la reserva: dos pacientes
+**Funcionalidad mínima.** Consultar disponibilidad. Reservar una cita. Cancelar. Ver historial de citas. Enviar recordatorio.
+
+**Sistemas externos probables.** Servicio de mensajería o correo para recordatorios.
+
+**El reto arquitectónico.** La condición de carrera en la reserva: dos pacientes
 pidiendo el mismo cupo en el mismo instante. Es el mejor caso del semestre para
 entender consistencia y por qué la caché es peligrosa en escrituras.
 
-Preguntas que deberán responder.
-¿Bloqueo optimista o pesimista? ¿Qué pasa con el que pierde la carrera?
-¿Qué se cachea y qué jamás se cachea en este sistema?
-Los datos de salud son sensibles. ¿Quién puede ver qué, y cómo se audita quién consultó qué?
+**Preguntas que deberán responder.**
+
+- ¿Bloqueo optimista o pesimista? ¿Qué pasa con el que pierde la carrera?
+- ¿Qué se cachea y qué jamás se cachea en este sistema?
+- Los datos de salud son sensibles. ¿Quién puede ver qué, y cómo se audita quién consultó qué?
+
+Las respuestas a estas preguntas están en el [análisis y requisitos](../contexto.md).
+
+## Diagramas C4
+
+| Nivel | Qué muestra | Fuente | Imagen |
+|---|---|---|---|
+| 1 — Contexto | El sistema SaludCita, sus actores y el servicio de mensajería externo. | [c4-nivel1.md](c4-nivel1.md) | [PNG](c4-nivel1-contexto.png) |
+| 2 — Contenedores | Portales, API, worker, cola de eventos, caché, base de datos y mensajería. | [c4-nivel2.md](c4-nivel2.md) | [PNG](c4-nivel2-contexto.png) |
+| 3 — Componentes | Descomposición del contenedor API: enrutamiento, seguridad, citas, reserva, disponibilidad, catálogo, auditoría y outbox. | [c4-nivel3.md](c4-nivel3.md) | [PNG](c4-nivel3-contexto.png) |
+
+Los diagramas están escritos en Mermaid dentro de cada archivo `.md`, así que se
+pueden editar y volver a renderizar sin depender de una herramienta de dibujo.
+
+## Decisiones clave reflejadas en los diagramas
+
+- **Reserva con bloqueo optimista.** El cupo se decide con un `INSERT` protegido
+  por una restricción `UNIQUE (médico, franja)`; el que pierde la carrera recibe
+  un conflicto y alternativas, no una espera.
+- **La caché nunca decide una escritura.** Redis solo sirve catálogo, plantillas
+  y la vista de disponibilidad para navegar; la verificación final va contra la
+  base de datos.
+- **Recordatorios desacoplados.** La API publica `cita.creada` / `cita.cancelada`
+  en una cola; si el worker o la mensajería fallan, el evento queda persistido
+  (outbox) y se reintenta.
+- **Datos de salud con acceso por rol y auditoría.** Cada consulta o cambio
+  queda registrado con usuario, hora, acción y resultado.

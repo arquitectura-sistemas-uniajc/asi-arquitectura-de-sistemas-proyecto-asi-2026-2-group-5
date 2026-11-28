@@ -37,6 +37,8 @@ flowchart TB
 
     Worker["Servicio de<br/>Recordatorios<br/>[Contenedor Externo:<br/>Worker / Cola]"]
 
+    Cola["Cola de Eventos<br/>[Contenedor: Broker<br/>de mensajes]<br/>Desacopla la reserva<br/>del envío."]
+
     %% ================= ACTORES -> CONTENEDORES CLIENTE =================
     Paciente -->|"Consulta, agenda y cancela<br/>[HTTPS]"| WebPac
     Admin -->|"Gestiona agendas, reprograma,<br/>audita<br/>[HTTPS]"| PanelAdmin
@@ -71,7 +73,8 @@ flowchart TB
     Gateway -->|"Registra acceso"| Auditoria
     Auditoria -->|"INSERT log<br/>[SQL]"| DB
     Outbox -->|"Persiste evento<br/>[SQL]"| DB
-    Outbox -->|"Entrega cita.creada /<br/>cita.cancelada<br/>[Evento/Cola]"| Worker
+    Outbox -->|"Publica cita.creada /<br/>cita.cancelada<br/>[Evento]"| Cola
+    Cola -->|"Entrega evento<br/>[Evento]"| Worker
     Worker -->|"Actualiza estado<br/>de envío<br/>[SQL]"| DB
 
     %% ================= ESTILOS =================
@@ -83,7 +86,7 @@ flowchart TB
     classDef boundary fill:#f9e6ff,stroke:#c266d9,stroke-width:2px,color:#000000
 
     class Paciente,Admin,Medico actor
-    class WebPac,PanelAdmin,PortalMed,Worker container
+    class WebPac,PanelAdmin,PortalMed,Worker,Cola container
     class Gateway,Auth,Citas,Reserva,Disp,Catalogo,Auditoria,Outbox component
     class DB,Cache database
     class API boundary

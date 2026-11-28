@@ -1,8 +1,4 @@
 ```mermaid
----
-config:
-  layout: fixed
----
 flowchart TB
     %% ============ ACTORES (fuera del límite del sistema) ============
     Paciente["Paciente<br/>(Persona)"]
@@ -20,7 +16,11 @@ flowchart TB
 
         API["API de Gestión<br/>de Citas<br/>(Backend)<br/>[Contenedor:<br/>Servicio API]<br/>Lógica de<br/>negocio,<br/>validaciones y<br/>seguridad."]
 
-        Worker["Servicio de<br/>Recordatorios<br/>[Contenedor:<br/>Worker /<br/>Microservicio]<br/>Procesa colas y<br/>dispara<br/>notificaciones."]
+        Worker["Servicio de<br/>Recordatorios<br/>[Contenedor:<br/>Worker /<br/>Microservicio]<br/>Procesa eventos y<br/>dispara<br/>recordatorios."]
+
+        Cola["Cola de Eventos<br/>[Contenedor:<br/>Broker de<br/>mensajes]<br/>Desacopla la reserva<br/>del envío de<br/>recordatorios."]
+
+        Cache[("Caché de Lectura<br/>[Contenedor:<br/>Redis]<br/>Catálogo, plantillas<br/>y vista de<br/>disponibilidad.")]
 
         DB[("Base de Datos<br/>de Citas y<br/>Usuarios<br/>[Contenedor:<br/>Base de Datos<br/>Relacional]<br/>Almacena citas,<br/>perfiles y<br/>auditoría.")]
     end
@@ -39,8 +39,12 @@ flowchart TB
     PortalMed -->|"Envía solicitudes clínicas<br/>[JSON/HTTPS]"| API
 
     %% ============ RELACIONES DEL API ============
-    API -->|"Programa recordatorio<br/>[Evento/Cola]"| Worker
+    API -->|"Publica evento<br/>[cita.creada / cita.cancelada]"| Cola
+    API -->|"Lee y escribe caché<br/>[Redis]"| Cache
     API -->|"Lee y escribe datos<br/>[SQL/TCP]"| DB
+
+    %% ============ RELACIONES DE LA COLA ============
+    Cola -->|"Entrega evento<br/>[Evento]"| Worker
 
     %% ============ RELACIONES DEL WORKER ============
     Worker -->|"Actualiza estado de envío<br/>[SQL/TCP]"| DB
@@ -54,8 +58,8 @@ flowchart TB
     classDef boundary fill:#f9e6ff,stroke:#c266d9,stroke-width:2px,color:#000000
 
     class Paciente,Admin,Medico actor
-    class WebPac,PanelAdmin,PortalMed,API,Worker container
-    class DB database
+    class WebPac,PanelAdmin,PortalMed,API,Worker,Cola container
+    class DB,Cache database
     class Mensajeria external
     class Sistema boundary
 ```
