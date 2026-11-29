@@ -188,7 +188,7 @@ Resultado esperado:
 
 ## Parte E · Desplegar en AWS (45 min)
 
-Todo se hace con el **usuario IAM** del integrante, nunca con el usuario raíz. Región: `us-east-1` (N. Virginia), la misma del plan de red (`docs/arquitectura/red.md`). Etiquete **todo** con `Proyecto = saludcita` y `Owner = <su usuario>`.
+Todo se hace con el **usuario IAM** del integrante, nunca con el usuario raíz. Región del despliegue: `us-east-2` (Ohio), la región en la que el equipo creó la VPC. El plan de red y la cotización de costos se hicieron para `us-east-1` (N. Virginia); la diferencia está anotada en `docs/despliegue.md`. Etiquete **todo** con `Proyecto = saludcita` y `Owner = <su usuario>`.
 
 ### E1. La VPC: su red privada en la nube
 
@@ -204,11 +204,11 @@ Todo se hace con el **usuario IAM** del integrante, nunca con el usuario raíz. 
 | Number of private subnets | 1 |
 | Customize subnets CIDR blocks | pública `10.0.0.0/20`, privada `10.0.128.0/20` |
 | NAT gateways | **None** (cobra por hora; hoy no se necesita) |
-| VPC endpoints | None |
+| VPC endpoints | None (el asistente puede proponer un *S3 Gateway*; es gratuito y no estorba, pero no se necesita) |
 
 3. *Create VPC*. El asistente crea la VPC, las dos subredes, el **Internet Gateway** y las **tablas de rutas**.
 4. Abra la tabla de rutas de la subred pública y busque la ruta `0.0.0.0/0 → igw-…`. **Esa ruta es lo que hace pública a la subred.** La tabla de la privada no la tiene.
-5. Renombre los recursos como en el plan de red: `saludcita-subnet-public`, `saludcita-subnet-private`, `saludcita-rtb-public`, `saludcita-rtb-private` y `saludcita-igw`.
+5. El asistente nombra los recursos solo, a partir de `saludcita` (por ejemplo `saludcita-subnet-public1-us-east-2a`, `saludcita-rtb-public` y `saludcita-igw`). Deje esos nombres y úselos tal cual en `docs/despliegue.md`.
 
 > **Captura 3:** el mapa de recursos de la VPC (pestaña *Resource map*). Se guarda como `docs/despliegue/resource-map.png`.
 

@@ -8,9 +8,9 @@ Proyecto del curso de Arquitectura de Sistemas (UNIAJC, grupo 641A).
 
 | Nombre | Usuario de GitHub |
 |---|---|
-| Cesar Andres Fernandez Leal | `[completar]` |
-| Oswaldo Andres Cuello Victoria | `[completar]` |
-| Jhan Carlos Ordoñez Olaya | `[completar]` |
+| Cesar Andres Fernandez Leal | `cfernandezuniajc` |
+| Oswaldo Andres Cuello Victoria | `OswaldoCuello` |
+| Jhan Carlos Ordoñez Olaya | `jcordonezo` |
 
 ## Cómo ejecutarlo
 
@@ -45,4 +45,13 @@ La aplicación queda en http://localhost:8080. El paso a paso, las pruebas de ai
 
 ### Decisiones de arquitectura (ADR)
 
-Pendiente: los ADR irán en `docs/adr/` (`0001-…`, `0002-…`, `0003-…`) y se enlazarán aquí.
+| ADR | Decisión |
+|---|---|
+| [0001](docs/adr/0001-bloqueo-optimista-restriccion-unica.md) | Bloqueo optimista con restricción única (el reto del proyecto) |
+| [0002](docs/adr/0002-postgresql-gestionado-rds.md) | PostgreSQL gestionado (RDS) como fuente de verdad |
+| [0003](docs/adr/0003-dos-instancias-balanceador.md) | Dos instancias de aplicación detrás de un balanceador |
+| [0004](docs/adr/0004-techo-100-usd-recotizar-rds.md) | Techo de 100 USD y re-cotización de RDS |
+| [0005](docs/adr/0005-cache-en-memoria.md) | Caché en memoria solo para datos tolerantes |
+| [0006](docs/adr/0006-recordatorios-outbox-ses.md) | Recordatorios asíncronos con outbox y SES |
+| [0007](docs/adr/0007-acceso-por-rol-auditoria-append-only.md) | Acceso por rol y auditoría append-only |
+| [0008](docs/adr/0008-region-us-east-1.md) | Región us-east-1 |
