@@ -101,17 +101,19 @@ git pull
 git switch -c feature/aplicacion-base
 ```
 
-2. Descomprima el paquete y copie **su contenido** en la raíz del repositorio. Las carpetas `src/` e `infra/` ya existen en la plantilla: se agregan los archivos, no se reemplaza la carpeta. Si un archivo ya existe, conserve el de la plantilla y agregue las líneas que falten (por ejemplo, en `.gitignore`).
+2. Confirme que la raíz del repositorio tiene `docker-compose.yml`, `.env.example`, `src/`, `infra/`, `docs/`, este `MANUAL.md` y el `README.md`.
 3. Confirme que `.env` aparece en `.gitignore`. **El `.env` nunca se sube.**
 4. Commit y pull request:
 
 ```bash
-git add docker-compose.yml .env.example src infra MANUAL.md
+git add docker-compose.yml .env.example .gitignore src infra docs MANUAL.md README.md
 git commit -m "feat: aplicacion base de SaludCita con red segmentada"
 git push -u origin feature/aplicacion-base
 ```
 
 Abran el pull request en GitHub y que otro integrante lo revise antes de fusionarlo.
+
+Para cerrar el hito: el pull request se titula «Hito 1», lo aprueba otro integrante y se fusiona en `main`; la etiqueta `hito-1` queda sobre ese commit fusionado. Lo que no esté en `main` no está entregado.
 
 ## Parte C · Ejecutar en local (15 min)
 
@@ -137,7 +139,7 @@ La primera vez tarda unos minutos, porque descarga las imágenes de Node, Nginx 
 docker compose ps
 ```
 
-Deben aparecer `proxy`, `api` y `db`. La API y la base deben decir `(healthy)`.
+Deben aparecer `proxy`, `api` y `db`. La API y la base deben decir `(healthy)`. En la instancia de EC2, esta misma salida se guarda como `docs/despliegue/compose-ps.png`.
 
 4. Abra **http://localhost:8080**. Debe ver la página de SaludCita con los datos iniciales.
 5. Use el formulario **Reservar cita** y compruebe que el registro aparece en la lista y que el total cambia.
@@ -186,7 +188,7 @@ Resultado esperado:
 
 ## Parte E · Desplegar en AWS (45 min)
 
-Todo se hace con el **usuario IAM** del integrante, nunca con el usuario raíz. Región sugerida: la que eligieron en el análisis de latencia (por ejemplo, `us-east-1`). Etiquete **todo** con `Proyecto = saludcita` y `Owner = <su usuario>`.
+Todo se hace con el **usuario IAM** del integrante, nunca con el usuario raíz. Región: `us-east-1` (N. Virginia), la misma del plan de red (`docs/arquitectura/red.md`). Etiquete **todo** con `Proyecto = saludcita` y `Owner = <su usuario>`.
 
 ### E1. La VPC: su red privada en la nube
 
@@ -198,15 +200,17 @@ Todo se hace con el **usuario IAM** del integrante, nunca con el usuario raíz. 
 | Name tag auto-generation | `saludcita` |
 | IPv4 CIDR block | `10.0.0.0/16` |
 | Number of Availability Zones | 1 |
-| Number of public subnets | 1 (queda `10.0.0.0/20` o similar; puede ajustarla a `10.0.1.0/24`) |
+| Number of public subnets | 1 |
 | Number of private subnets | 1 |
+| Customize subnets CIDR blocks | pública `10.0.0.0/20`, privada `10.0.128.0/20` |
 | NAT gateways | **None** (cobra por hora; hoy no se necesita) |
 | VPC endpoints | None |
 
 3. *Create VPC*. El asistente crea la VPC, las dos subredes, el **Internet Gateway** y las **tablas de rutas**.
 4. Abra la tabla de rutas de la subred pública y busque la ruta `0.0.0.0/0 → igw-…`. **Esa ruta es lo que hace pública a la subred.** La tabla de la privada no la tiene.
+5. Renombre los recursos como en el plan de red: `saludcita-subnet-public`, `saludcita-subnet-private`, `saludcita-rtb-public`, `saludcita-rtb-private` y `saludcita-igw`.
 
-> **Captura 3:** el mapa de recursos de la VPC (pestaña *Resource map*).
+> **Captura 3:** el mapa de recursos de la VPC (pestaña *Resource map*). Se guarda como `docs/despliegue/resource-map.png`.
 
 ### E2. El grupo de seguridad: qué puertos se abren
 
@@ -214,7 +218,7 @@ EC2 → **Security Groups** → *Create security group*:
 
 | Campo | Valor |
 |---|---|
-| Name | `sg-saludcita-web` |
+| Name | `saludcita-web-sg` |
 | VPC | la VPC `saludcita-vpc` |
 
 Reglas de entrada:
@@ -237,7 +241,8 @@ Reglas de entrada:
 | AMI | Ubuntu Server 24.04 LTS |
 | Instance type | `t3.micro` (o el que el plan gratuito marque como elegible) |
 | Key pair | `kp-saludcita` |
-| Network settings → Edit | VPC `saludcita-vpc`, subred **pública**, *Auto-assign public IP*: **Enable**, grupo `sg-saludcita-web` |
+| Network settings → Edit | VPC `saludcita-vpc`, subred **pública**, *Auto-assign public IP*: **Enable**, grupo `saludcita-web-sg` |
+| Advanced network configuration → Primary IP | `10.0.0.10`, la del plan de red (opcional) |
 | Storage | 10 GiB gp3 |
 | Advanced details → User data | pegue el contenido de `infra/nube/user-data.sh` |
 
@@ -286,20 +291,22 @@ En PowerShell también sirve `Test-NetConnection IP-PUBLICA -Port 5432` (debe de
 
 Hay **dos barreras**: el grupo de seguridad no abre el puerto, y Docker tampoco lo publica. Expliquen en el informe qué pasaría si se quitara solo una de las dos.
 
-> **Captura 5:** las tres pruebas desde su computador.
+> **Captura 5:** las tres pruebas desde su computador, una por archivo: `docs/despliegue/prueba-health.png` (con la IP visible), `docs/despliegue/prueba-3000.png` y `docs/despliegue/prueba-5432.png`.
 
-## Parte F · Apagar y limpiar (10 min, obligatorio)
+## Parte F · Detener la instancia (10 min, obligatorio)
 
-Un recurso olvidado sigue cobrando.
+Una instancia encendida sigue cobrando. Para la entrega la instancia debe quedar **detenida, no terminada**, y la VPC debe seguir existiendo: el sistema se vuelve a encender para presentarlo.
 
-1. EC2 → *Instances* → seleccione `saludcita-web` → **Instance state → Terminate**.
-2. Cuando la instancia diga *Terminated*: VPC → *Your VPCs* → seleccione `saludcita-vpc` → **Actions → Delete VPC**. Se borran también las subredes, el Internet Gateway, las tablas de rutas y el grupo de seguridad.
-3. Opcional: borre el par de llaves `kp-saludcita`.
-4. Revise **EC2 Dashboard** y **Billing → Free tier**: cero instancias en ejecución.
+1. EC2 → *Instances* → seleccione `saludcita-web` → **Instance state → Stop instance**. No use *Terminate*: terminar borra la instancia y su disco.
+2. Espere a que diga *Stopped*. La VPC, las subredes, el grupo de seguridad y el par de llaves se conservan.
+3. Compruebe que se puede volver a encender: *Start instance*, abra la aplicación con la **IP pública nueva** (cambia cada vez que se reinicia la instancia) y deténgala otra vez.
+4. Anote cuánto lleva gastado la cuenta (*Billing → Bills*).
 
-> **Captura 6:** el panel de EC2 con 0 instancias en ejecución y la lista de VPC sin `saludcita-vpc`.
+> **Captura 6:** el panel de EC2 con la instancia en estado *Stopped*. Se guarda como `docs/despliegue/stopped.png`.
 
-Costo de referencia: una `t3.micro` cuesta del orden de 0,01 USD por hora, más unos 0,005 USD por hora de la IP pública. Dejarla encendida un mes completo supera el presupuesto de 1 USD del grupo.
+Costo de referencia (`docs/arquitectura/red.md`): ≈ 12 USD al mes con la instancia encendida (`t3.micro` ≈ 7,60 + IP pública ≈ 3,65 + disco ≈ 0,80); detenida queda en ≈ 0,80 USD al mes, porque la IP pública se libera.
+
+Cuando el sistema ya no se necesite, se elimina todo para no dejar recursos olvidados: *Instance state → Terminate*, y después VPC → *Your VPCs* → `saludcita-vpc` → **Actions → Delete VPC**.
 
 ## Parte G · Apagar en local
 
@@ -314,15 +321,18 @@ docker compose down -v     # además borra el volumen: la base vuelve a los dato
 
 ## Evidencias para entregar
 
-Guárdenlas en `evidencias/` del repositorio y enlácenlas en el pull request:
+Las capturas viven en `docs/despliegue/` y se enlazan desde `docs/despliegue.md`, que es donde las busca el revisor:
 
-1. Captura 1: la aplicación en `localhost:8080`.
-2. Captura 2: las seis pruebas de aislamiento en local.
-3. Captura 3: el mapa de recursos de la VPC.
-4. Captura 4: la aplicación en la IP pública de EC2.
-5. Captura 5: las pruebas de aislamiento desde internet.
-6. Captura 6: recursos en cero.
-7. La tabla de reglas del grupo de seguridad con la justificación de cada regla.
+| Archivo | Qué debe mostrar |
+|---|---|
+| `resource-map.png` | El mapa de recursos de la VPC |
+| `compose-ps.png` | `docker compose ps` en la instancia |
+| `prueba-health.png` | `curl http://IP/api/health` con 200 y la IP visible |
+| `prueba-3000.png` | `curl IP:3000` con timeout |
+| `prueba-5432.png` | `Test-NetConnection IP -Port 5432` con `False` |
+| `stopped.png` | La instancia detenida (no terminada) |
+
+Además, la tabla de reglas del grupo de seguridad con la justificación de cada regla va en `docs/despliegue.md`. Las capturas 1, 2 y 4 de este manual (aplicación en local, seis pruebas locales y aplicación en la IP pública) son de apoyo; si las guardan, también van en `docs/despliegue/`.
 
 ## Problemas frecuentes
 
