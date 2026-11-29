@@ -1,4 +1,4 @@
+.vs/
 .env
-node_modules/
 *.pem
-app.tgz
+node_modules/
