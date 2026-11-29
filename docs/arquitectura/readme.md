@@ -32,8 +32,20 @@ Las respuestas a estas preguntas están en el [análisis y requisitos](../contex
 | 2 — Contenedores | Portales, API, worker, cola de eventos, caché, base de datos y mensajería. | [c4-nivel2.md](c4-nivel2.md) | [PNG](c4-nivel2-contexto.png) |
 | 3 — Componentes | Descomposición del contenedor API: enrutamiento, seguridad, citas, reserva, disponibilidad, catálogo, auditoría y outbox. | [c4-nivel3.md](c4-nivel3.md) | [PNG](c4-nivel3-contexto.png) |
 
-Los diagramas están escritos en Mermaid dentro de cada archivo `.md`, así que se
-pueden editar y volver a renderizar sin depender de una herramienta de dibujo.
+Los diagramas C4 están escritos en Mermaid dentro de cada archivo `.md`, así que
+se pueden editar y volver a renderizar sin depender de una herramienta de dibujo.
+El plan de red se entrega como imagen (`red.png`) y sus tablas de reglas viven en
+`red.md`.
+
+## Plan de red (AWS)
+
+| Documento | Contenido |
+|---|---|
+| [red.md](red.md) | VPC `10.0.0.0/16`, subred pública `10.0.0.0/20` y privada `10.0.128.0/20`, rutas, grupo de seguridad y la regla justificada de cada comunicación. |
+| [red.png](red.png) | Diagrama de topología: IGW, EC2 con Docker (proxy, API, worker, DB y Redis) y subred privada reservada. |
+
+La base de datos corre como contenedor sin puerto publicado y sin regla en el
+grupo de seguridad; la subred privada queda reservada para separarla más adelante.
 
 ## Decisiones clave reflejadas en los diagramas
 
