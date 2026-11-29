@@ -26,14 +26,17 @@ Las respuestas a estas preguntas están en el [análisis y requisitos](../contex
 
 ## Diagramas C4
 
-| Nivel | Qué muestra | Fuente | Imagen |
-|---|---|---|---|
-| 1 — Contexto | El sistema SaludCita, sus actores y el servicio de mensajería externo. | [c4-nivel1.md](c4-nivel1.md) | [PNG](c4-nivel1-contexto.png) |
-| 2 — Contenedores | Portales, API, worker, cola de eventos, caché, base de datos y mensajería. | [c4-nivel2.md](c4-nivel2.md) | [PNG](c4-nivel2-contexto.png) |
-| 3 — Componentes | Descomposición del contenedor API: enrutamiento, seguridad, citas, reserva, disponibilidad, catálogo, auditoría y outbox. | [c4-nivel3.md](c4-nivel3.md) | [PNG](c4-nivel3-contexto.png) |
+| Nivel | Qué muestra | Fuente editable | Markdown | Imagen |
+|---|---|---|---|---|
+| 1 — Contexto | El sistema SaludCita, sus actores y el servicio de mensajería externo. | [c1-contexto.drawio](c1-contexto.drawio) | [c1-contexto.md](c1-contexto.md) | [PNG](c1-contexto.png) |
+| 2 — Contenedores | Portales, API, worker, cola de eventos, caché, base de datos y mensajería. | [c2-contenedores.drawio](c2-contenedores.drawio) | [c2-contenedores.md](c2-contenedores.md) | [PNG](c2-contenedores.png) |
+| 3 — Componentes | Descomposición del contenedor API: enrutamiento, seguridad, citas, reserva, disponibilidad, catálogo, auditoría y outbox. | [c3-componentes.drawio](c3-componentes.drawio) | [c3-componentes.md](c3-componentes.md) | [PNG](c3-componentes.png) |
 
-Los diagramas C4 están escritos en Mermaid dentro de cada archivo `.md`, así que
-se pueden editar y volver a renderizar sin depender de una herramienta de dibujo.
+Los diagramas C4 se editan en draw.io: cada nivel tiene su `.drawio` y su `.png`
+exportado con la opción **Include a copy of my diagram**, así que la imagen también
+se puede abrir y editar. Los `.md` describen los actores, contenedores,
+componentes y relaciones de cada nivel.
+
 El plan de red se entrega como imagen (`red.png`) y sus tablas de reglas viven en
 `red.md`.
 

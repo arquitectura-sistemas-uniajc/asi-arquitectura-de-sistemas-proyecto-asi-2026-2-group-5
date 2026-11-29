@@ -1,0 +1,252 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="SaludCita" version="24.7.17" type="device">
+  <diagram id="c3" name="C3 · Componentes">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="1520" pageHeight="1800" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="b_api" value="Contenedor: API de Gestión de Citas (Backend)" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9e6ff;strokeColor=#c266d9;strokeWidth=2;fontColor=#000000;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="420" width="1440" height="780" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_paciente" value="Paciente&lt;br&gt;(Persona)" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="120" y="40" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_admin" value="Personal&lt;br&gt;Administrativo&lt;br&gt;(Persona)" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="620" y="40" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_medico" value="Médico&lt;br&gt;(Persona)" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="40" width="240" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_webpac" value="Aplicación Web /&lt;br&gt;Portal del Paciente&lt;br&gt;&lt;i&gt;[Contenedor: SPA]&lt;/i&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="200" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_paneladmin" value="Panel de&lt;br&gt;Administración&lt;br&gt;&lt;i&gt;[Contenedor: Aplicación Web]&lt;/i&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="620" y="200" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_portalmed" value="Portal Médico /&lt;br&gt;App Móvil&lt;br&gt;&lt;i&gt;[Contenedor: Aplicación]&lt;/i&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="200" width="240" height="120" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_gateway" value="API Gateway / Enrutador&lt;br&gt;&lt;i&gt;[Componente: API REST]&lt;/i&gt;&lt;br&gt;Expone endpoints, valida JWT,&lt;br&gt;limita peticiones y enruta." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="480" width="320" height="140" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_citas" value="Gestor de Citas&lt;br&gt;&lt;i&gt;[Componente: Dominio]&lt;/i&gt;&lt;br&gt;Crea, reprograma y cancela;&lt;br&gt;aplica reglas de negocio." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="680" width="280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_auth" value="Autenticación y Autorización&lt;br&gt;&lt;i&gt;[Componente: Seguridad]&lt;/i&gt;&lt;br&gt;Valida identidad y aplica&lt;br&gt;permisos por rol." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="430" y="680" width="280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_disp" value="Servicio de Disponibilidad&lt;br&gt;&lt;i&gt;[Componente: Consulta]&lt;/i&gt;&lt;br&gt;Calcula cupos libres; la vista se&lt;br&gt;cachea, la decisión no." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="680" width="280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_catalogo" value="Servicio de Catálogo&lt;br&gt;&lt;i&gt;[Componente: Consulta]&lt;/i&gt;&lt;br&gt;Médicos, especialidades,&lt;br&gt;consultorios y plantillas." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1130" y="680" width="280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_reserva" value="Servicio de Reserva&lt;br&gt;&lt;i&gt;[Componente: Dominio]&lt;/i&gt;&lt;br&gt;Transacción con bloqueo optimista&lt;br&gt;y restricción UNIQUE (médico, franja)." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="80" y="920" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_outbox" value="Publicador de Eventos&lt;br&gt;(Outbox)&lt;br&gt;&lt;i&gt;[Componente: Mensajería]&lt;/i&gt;&lt;br&gt;Publica cita.creada y&lt;br&gt;cita.cancelada." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="430" y="920" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_auditoria" value="Servicio de Auditoría&lt;br&gt;&lt;i&gt;[Componente: Transversal]&lt;/i&gt;&lt;br&gt;Registra quién consultó o modificó&lt;br&gt;qué, cuándo y con qué resultado." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="780" y="920" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_cola" value="Cola de Eventos&lt;br&gt;&lt;i&gt;[Contenedor: Broker de mensajes]&lt;/i&gt;&lt;br&gt;Desacopla la reserva&lt;br&gt;del envío." style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1250" width="280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_worker" value="Servicio de&lt;br&gt;Recordatorios&lt;br&gt;&lt;i&gt;[Contenedor Externo: Worker / Cola]&lt;/i&gt;" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1530" width="280" height="170" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_cache" value="Caché de Lectura&lt;br&gt;&lt;i&gt;[Contenedor: Redis]&lt;/i&gt;&lt;br&gt;Catálogo, plantillas y&lt;br&gt;vista de disponibilidad." style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="950" y="1250" width="280" height="190" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_db" value="Base de Datos de&lt;br&gt;Citas y Usuarios&lt;br&gt;&lt;i&gt;[Contenedor: BD Relacional]&lt;/i&gt;&lt;br&gt;Citas, perfiles, plantillas&lt;br&gt;y log de auditoría." style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="600" y="1460" width="320" height="220" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_paciente" value="Consulta, agenda y cancela&lt;br&gt;[HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_paciente" target="n_webpac">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_admin" value="Gestiona agendas, reprograma,&lt;br&gt;audita&lt;br&gt;[HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_admin" target="n_paneladmin">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_medico" value="Define agenda, consulta&lt;br&gt;historial&lt;br&gt;[HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_medico" target="n_portalmed">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_webpac" value="Solicitudes&lt;br&gt;[JSON/HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.1;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_webpac" target="n_gateway">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="240" y="380"/>
+              <mxPoint x="632" y="380"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_paneladmin" value="Solicitudes de gestión&lt;br&gt;[JSON/HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.4375;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_paneladmin" target="n_gateway">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_portalmed" value="Solicitudes clínicas&lt;br&gt;[JSON/HTTPS]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.9;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_portalmed" target="n_gateway">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="380"/>
+              <mxPoint x="888" y="380"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gw_citas" value="Enruta /citas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_gateway" target="n_citas">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="550"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gw_auth" value="Valida token y rol&lt;br&gt;[JWT]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_gateway" target="n_auth">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="760" y="650"/>
+              <mxPoint x="570" y="650"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gw_disp" value="Enruta /disponibilidad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.7;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_gateway" target="n_disp">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="824" y="650"/>
+              <mxPoint x="920" y="650"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gw_catalogo" value="Enruta /catalogo" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.45;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_gateway" target="n_catalogo">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1270" y="543"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_gw_auditoria" value="Registra acceso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.7;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_gateway" target="n_auditoria">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="578"/>
+              <mxPoint x="1100" y="1015"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_citas_reserva" value="Solicita reserva&lt;br&gt;[Transacción]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_citas" target="n_reserva">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_citas_outbox" value="Emite evento" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.4471;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_citas" target="n_outbox">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="395" y="756"/>
+              <mxPoint x="395" y="870"/>
+              <mxPoint x="570" y="870"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_citas_auditoria" value="Registra cambio" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.7059;exitDx=0;exitDy=0;entryX=0.3;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_citas" target="n_auditoria">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="800"/>
+              <mxPoint x="410" y="900"/>
+              <mxPoint x="864" y="900"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_auth_auditoria" value="Registra intento&lt;br&gt;de acceso" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.7059;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_auth" target="n_auditoria">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="730" y="800"/>
+              <mxPoint x="730" y="1015"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_reserva_db" value="INSERT cita&lt;br&gt;decide el cupo&lt;br&gt;[SQL / UNIQUE]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.15;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_reserva" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="220" y="1210"/>
+              <mxPoint x="648" y="1210"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_citas_db" value="Lee y actualiza citas&lt;br&gt;[SQL]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.7471;exitDx=0;exitDy=0;entryX=0.0;entryY=0.35;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_citas" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="410" y="807"/>
+              <mxPoint x="410" y="1537"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_outbox_db" value="Persiste evento&lt;br&gt;[SQL]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.35;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_outbox" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="1285"/>
+              <mxPoint x="712" y="1285"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_auditoria_db" value="INSERT log&lt;br&gt;[SQL]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.6;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_auditoria" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="920" y="1300"/>
+              <mxPoint x="792" y="1300"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_disp_db" value="Consulta citas&lt;br&gt;confirmadas&lt;br&gt;[SQL]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.8;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_disp" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1100" y="765"/>
+              <mxPoint x="1100" y="1210"/>
+              <mxPoint x="856" y="1210"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_catalogo_db" value="Lee y escribe&lt;br&gt;[SQL]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_catalogo" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1450" y="765"/>
+              <mxPoint x="1450" y="1570"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_disp_cache" value="Lee vista de&lt;br&gt;disponibilidad" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.8;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_disp" target="n_cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1120" y="816"/>
+              <mxPoint x="1120" y="1345"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_catalogo_cache" value="Lee catálogo y&lt;br&gt;plantillas" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=1.0;entryY=0.7105;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_catalogo" target="n_cache">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1270" y="1385"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_outbox_cola" value="Publica cita.creada /&lt;br&gt;cita.cancelada&lt;br&gt;[Evento]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_outbox" target="n_cola">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="570" y="1180"/>
+              <mxPoint x="220" y="1180"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_cola_worker" value="Entrega evento&lt;br&gt;[Evento]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_cola" target="n_worker">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_worker_db" value="Actualiza estado&lt;br&gt;de envío&lt;br&gt;[SQL]" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.85;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_worker" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="470" y="1615"/>
+              <mxPoint x="470" y="1647"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
