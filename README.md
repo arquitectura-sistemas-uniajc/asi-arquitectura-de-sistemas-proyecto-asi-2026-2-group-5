@@ -9,7 +9,7 @@ Proyecto del curso de Arquitectura de Sistemas (UNIAJC, grupo 641A).
 | Nombre | Usuario de GitHub |
 |---|---|
 | Cesar Andres Fernandez Leal | `cfernandezuniajc` |
-| Oswaldo Andres Cuello Victoria | `OswaldoCuello` |
+| Oswaldo Andres Cuello Victoria | `OCuello-Uniaja` |
 | Jhan Carlos Ordoñez Olaya | `jcordonezo` |
 
 ## Cómo ejecutarlo
