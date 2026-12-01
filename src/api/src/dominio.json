@@ -1,0 +1,25 @@
+{
+  "grupo": 2,
+  "slug": "saludcita",
+  "nombre": "SaludCita",
+  "dominio": "Agendamiento de citas médicas",
+  "lema": "Una cita, un paciente: nunca dos personas en el mismo turno.",
+  "color": "#0f7a6c",
+  "recurso": {
+    "plural": "Agendas",
+    "singular": "Agenda",
+    "nombre": "Profesional",
+    "detalle": "Servicio y sede",
+    "categoria": "Especialidad",
+    "cantidad": "Citas disponibles"
+  },
+  "accion": {
+    "boton": "Reservar cita",
+    "plural": "Citas",
+    "persona": "Paciente",
+    "modo": "descontar",
+    "unico": false,
+    "anonimo": false,
+    "monto": null
+  }
+}

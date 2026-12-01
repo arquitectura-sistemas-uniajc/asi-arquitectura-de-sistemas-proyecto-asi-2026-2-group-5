@@ -1,0 +1,168 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<mxfile host="app.diagrams.net" agent="SaludCita" version="24.7.17" type="device">
+  <diagram id="red" name="Plan de red · SaludCita">
+    <mxGraphModel dx="1400" dy="900" grid="1" gridSize="10" guides="1" tooltips="1" connect="1" arrows="1" fold="1" page="1" pageScale="1" pageWidth="2000" pageHeight="1500" math="0" shadow="0">
+      <root>
+        <mxCell id="0"/>
+        <mxCell id="1" parent="0"/>
+        <mxCell id="n_internet" value="Internet / Usuarios" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="80" y="40" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_admin" value="Administrador&lt;br&gt;&lt;IP-admin&gt;/32" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=13;" vertex="1" parent="1">
+          <mxGeometry x="1660" y="40" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_vpc" value="VPC saludcita-vpc · 10.0.0.0/16 · us-east-1" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9e6ff;strokeColor=#c266d9;strokeWidth=2;fontColor=#000000;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="40" y="180" width="1920" height="1040" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_igw" value="saludcita-igw&lt;br&gt;Internet Gateway" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="820" y="220" width="300" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_public" value="saludcita-subnet-public · 10.0.0.0/20 · us-east-1a&lt;br&gt;ruta 0.0.0.0/0 → saludcita-igw" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9e6ff;strokeColor=#c266d9;strokeWidth=2;fontColor=#000000;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="350" width="1840" height="650" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_rtbpub" value="saludcita-rtb-public&lt;br&gt;local · 0.0.0.0/0 → igw" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="400" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_sg" value="saludcita-web-sg&lt;br&gt;IN: TCP 80 0.0.0.0/0 · TCP 22 &lt;IP-admin&gt;/32&lt;br&gt;OUT: todo" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1540" y="400" width="340" height="110" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_ec2" value="saludcita-web · t3.micro · 10.0.0.10 · Ubuntu 24.04 · 10 GiB gp3" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9e6ff;strokeColor=#c266d9;strokeWidth=2;fontColor=#000000;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="520" y="430" width="960" height="520" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_proxy" value="proxy&lt;br&gt;Nginx :80&lt;br&gt;[publicado 80:80]" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="560" y="510" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_api" value="api&lt;br&gt;Node :3000&lt;br&gt;[sin ports]" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="800" y="510" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_worker" value="worker&lt;br&gt;recordatorios" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="510" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_db" value="db&lt;br&gt;PostgreSQL :5432&lt;br&gt;[sin ports]" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="800" y="720" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_redis" value="redis&lt;br&gt;:6379&lt;br&gt;[sin ports]" style="shape=cylinder3;whiteSpace=wrap;html=1;boundedLbl=1;backgroundOutline=1;size=12;fillColor=#ffffff;strokeColor=#000000;strokeWidth=2;fontColor=#000000;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1040" y="720" width="180" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_dockernet" value="redes Docker:&lt;br&gt;publica · aplicacion (internal)&lt;br&gt;datos (internal)" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="120" y="850" width="380" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="b_private" value="saludcita-subnet-private · 10.0.128.0/20 · us-east-1a&lt;br&gt;sin ruta por defecto" style="rounded=0;whiteSpace=wrap;html=1;fillColor=#f9e6ff;strokeColor=#c266d9;strokeWidth=2;fontColor=#000000;fontSize=13;fontStyle=1;verticalAlign=top;align=center;spacingTop=8;" vertex="1" parent="1">
+          <mxGeometry x="80" y="1040" width="1840" height="160" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_rtbpriv" value="saludcita-rtb-private&lt;br&gt;solo local · NAT: None" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="1080" width="340" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_reserved" value="Reservada: RDS y caché gestionada&lt;br&gt;(no en el Hito 1)" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1520" y="1080" width="360" height="80" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_sqs" value="Amazon SQS&lt;br&gt;[colas de eventos]" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="120" y="1280" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_ses" value="Amazon SES&lt;br&gt;[recordatorios]" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="440" y="1280" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_hub" value="Docker Hub / repos&lt;br&gt;[imágenes y parches]" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="760" y="1280" width="300" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_dns" value="Resolver VPC&lt;br&gt;10.0.0.2 · UDP/TCP 53" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=2;fontSize=11;" vertex="1" parent="1">
+          <mxGeometry x="1120" y="1280" width="260" height="90" as="geometry"/>
+        </mxCell>
+        <mxCell id="n_denied" value="Denegadas: D1 internet → :3000 · D2 → :5432 · D3 → :6379&lt;br&gt;D4 internet → subred privada · D5 privada → internet&lt;br&gt;D6 SSH desde otra IP" style="whiteSpace=wrap;html=1;fillColor=#ffffff;strokeColor=#000000;fontColor=#000000;rounded=0;strokeWidth=1;fontSize=10;" vertex="1" parent="1">
+          <mxGeometry x="1440" y="1280" width="480" height="150" as="geometry"/>
+        </mxCell>
+        <mxCell id="e_inet_igw" value="F1 HTTP 80 desde 0.0.0.0/0" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_internet" target="n_igw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="210" y="175"/>
+              <mxPoint x="970" y="175"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_admin_sg" value="F2 TCP 22 desde &lt;IP-admin&gt;/32" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_admin" target="n_sg">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1790" y="360"/>
+              <mxPoint x="1710" y="360"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_rtb_igw" value="0.0.0.0/0 → igw" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=0.0;exitDx=0;exitDy=0;entryX=0.5;entryY=1.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_rtbpub" target="n_igw">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="290" y="330"/>
+              <mxPoint x="970" y="330"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_sg_proxy" value="F1 HTTP 80 → proxy" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_sg" target="n_proxy">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1500" y="455"/>
+              <mxPoint x="650" y="455"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_proxy_api" value="F3 TCP 3000 · red aplicacion" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_proxy" target="n_api">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_api_db" value="F4 TCP 5432 · red datos" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_api" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_api_redis" value="F5 TCP 6379" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.5;exitDx=0;exitDy=0;entryX=0.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_api" target="n_redis">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1010" y="555"/>
+              <mxPoint x="1010" y="765"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_worker_db" value="F6 SQL · estado de envío" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.5;exitY=1.0;exitDx=0;exitDy=0;entryX=1.0;entryY=0.5;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_worker" target="n_db">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1130" y="690"/>
+              <mxPoint x="1000" y="690"/>
+              <mxPoint x="1000" y="765"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_api_sqs" value="F7 HTTPS 443 → SQS" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.8333;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_api" target="n_sqs">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="990" y="585"/>
+              <mxPoint x="990" y="1240"/>
+              <mxPoint x="250" y="1240"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_worker_ses" value="F8 SMTP 587 → SES" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=1.0;exitY=0.8333;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="n_worker" target="n_ses">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1240" y="585"/>
+              <mxPoint x="1240" y="1250"/>
+              <mxPoint x="570" y="1250"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ec2_hub" value="F9 imágenes / parches 80 y 443" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.8125;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_ec2" target="n_hub">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1300" y="1260"/>
+              <mxPoint x="910" y="1260"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+        <mxCell id="e_ec2_dns" value="F10 DNS 53 → 10.0.0.2" style="edgeStyle=orthogonalEdgeStyle;rounded=0;orthogonalLoop=1;jettySize=auto;html=1;endArrow=block;endFill=1;strokeColor=#000000;strokeWidth=1.5;fontColor=#000000;labelBackgroundColor=#e6e6e6;fontSize=10;exitX=0.9167;exitY=1.0;exitDx=0;exitDy=0;entryX=0.5;entryY=0.0;entryDx=0;entryDy=0;" edge="1" parent="1" source="b_ec2" target="n_dns">
+          <mxGeometry relative="1" as="geometry">
+            <Array as="points">
+              <mxPoint x="1400" y="1270"/>
+              <mxPoint x="1250" y="1270"/>
+            </Array>
+          </mxGeometry>
+        </mxCell>
+      </root>
+    </mxGraphModel>
+  </diagram>
+</mxfile>
