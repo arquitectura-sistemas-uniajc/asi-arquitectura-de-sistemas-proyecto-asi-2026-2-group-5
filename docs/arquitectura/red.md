@@ -1,5 +1,7 @@
 # Plan de red — SaludCita en AWS
 
+[Fuente draw.io](red.drawio) · [PNG](red.png)
+
 Este documento describe la red que se crea en AWS para el Hito 1 de SaludCita:
 VPC, subredes, tablas de ruta, grupo de seguridad y **la regla que justifica cada
 comunicación**. El objetivo es que la aplicación responda por HTTP y que la base

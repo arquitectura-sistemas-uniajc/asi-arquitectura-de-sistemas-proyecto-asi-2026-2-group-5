@@ -37,15 +37,20 @@ exportado con la opción **Include a copy of my diagram**, así que la imagen ta
 se puede abrir y editar. Los `.md` describen los actores, contenedores,
 componentes y relaciones de cada nivel.
 
-El plan de red se entrega como imagen (`red.png`) y sus tablas de reglas viven en
-`red.md`.
+El plan de red y el despliegue también se entregan como diagramas editables en
+draw.io: cada uno tiene su `.drawio` y su `.png` exportado con la opción
+**Include a copy of my diagram**.
 
-## Plan de red (AWS)
+## Plan de red y despliegue (AWS)
 
-| Documento | Contenido |
-|---|---|
-| [red.md](red.md) | VPC `10.0.0.0/16`, subred pública `10.0.0.0/20` y privada `10.0.128.0/20`, rutas, grupo de seguridad y la regla justificada de cada comunicación. |
-| [red.png](red.png) | Diagrama de topología: IGW, EC2 con Docker (proxy, API, worker, DB y Redis) y subred privada reservada. |
+| Documento | Contenido | Fuente editable | Imagen |
+|---|---|---|---|
+| [red.md](red.md) | VPC `10.0.0.0/16`, subred pública `10.0.0.0/20` y privada `10.0.128.0/20`, rutas, grupo de seguridad y la regla justificada de cada comunicación. | [red.drawio](red.drawio) | [red.png](red.png) |
+| [despliegue.md](../despliegue.md) | Evidencia del despliegue: recursos, grupo de seguridad, pruebas de aislamiento, capturas y costo. | [despliegue.drawio](despliegue.drawio) | [despliegue.png](despliegue.png) |
+
+El diagrama `red.png` muestra la topología: IGW, EC2 con Docker (proxy, API,
+worker, DB y Redis) y la subred privada reservada. El diagrama
+`despliegue.png` resume los recursos reales y las seis capturas de evidencia.
 
 La base de datos corre como contenedor sin puerto publicado y sin regla en el
 grupo de seguridad; la subred privada queda reservada para separarla más adelante.

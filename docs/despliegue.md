@@ -1,6 +1,13 @@
 # Despliegue en AWS · SaludCita
 
-Evidencia del despliegue del Hito 1. Las secciones marcadas con `[completar]` se llenan con lo que realmente existe en la cuenta de AWS; las tablas de plan vienen de [arquitectura/red.md](arquitectura/red.md) y deben coincidir con la consola.
+Evidencia del despliegue del Hito 1. Las tablas de plan vienen de [arquitectura/red.md](arquitectura/red.md) y deben coincidir con la consola.
+
+## Diagramas
+
+| Diagrama | Fuente editable | Imagen |
+|---|---|---|
+| Plan de red | [arquitectura/red.drawio](arquitectura/red.drawio) | [arquitectura/red.png](arquitectura/red.png) |
+| Despliegue | [arquitectura/despliegue.drawio](arquitectura/despliegue.drawio) | [arquitectura/despliegue.png](arquitectura/despliegue.png) |
 
 ## Datos del despliegue
 

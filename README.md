@@ -40,8 +40,8 @@ La aplicación queda en http://localhost:8080. El paso a paso, las pruebas de ai
 | C1 · Contexto | [c1-contexto.drawio](docs/arquitectura/c1-contexto.drawio) | [c1-contexto.png](docs/arquitectura/c1-contexto.png) |
 | C2 · Contenedores | [c2-contenedores.drawio](docs/arquitectura/c2-contenedores.drawio) | [c2-contenedores.png](docs/arquitectura/c2-contenedores.png) |
 | C3 · Componentes de la API | [c3-componentes.drawio](docs/arquitectura/c3-componentes.drawio) | [c3-componentes.png](docs/arquitectura/c3-componentes.png) |
-| Red | pendiente (`red.drawio`) | [red.png](docs/arquitectura/red.png) |
-| Despliegue | pendiente (`despliegue.drawio`) | pendiente (`despliegue.png`) |
+| Red | [red.drawio](docs/arquitectura/red.drawio) | [red.png](docs/arquitectura/red.png) |
+| Despliegue | [despliegue.drawio](docs/arquitectura/despliegue.drawio) | [despliegue.png](docs/arquitectura/despliegue.png) |
 
 ### Decisiones de arquitectura (ADR)
 
